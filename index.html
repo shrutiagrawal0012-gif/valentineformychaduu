@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ff69b4, #ff1493);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .envelope {
+            background: #fff;
+            border: 2px solid #ff69b4;
+            padding: 20px;
+            width: 300px;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: #ff69b4;
+        }
+        .question {
+            display: none;
+            margin-top: 20px;
+        }
+        button {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #ff69b4;
+        }
+        .response {
+            display: none;
+            margin-top: 20px;
+        }
+        .cartoon {
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre;
+        }
+        .hearts {
+            font-size: 24px;
+            color: #ff1493;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="hearts">❤️ Happy Valentine's Day! ❤️</h1>
+    <div class="envelope" onclick="openEnvelope()">
+        <p>Click to open the envelope!</p>
+    </div>
+    <div class="question" id="question">
+        <h2>Will you be my Valentine?</h2>
+        <button onclick="respond('yes')">Yes</button>
+        <button onclick="respond('no')">No</button>
+    </div>
+    <div class="response" id="response"></div>
+
+    <script>
+        function openEnvelope() {
+            document.querySelector('.envelope').style.display = 'none';
+            document.getElementById('question').style.display = 'block';
+        }
+
+        function respond(answer) {
+            document.getElementById('question').style.display = 'none';
+            const responseDiv = document.getElementById('response');
+            responseDiv.style.display = 'block';
+            if (answer === 'yes') {
+                responseDiv.innerHTML = `
+                    <h2>Yay! ❤️</h2>
+                    <div class="cartoon">
+   (♥_♥)
+ /\\_/\\
+( o.o )
+ > ^ <
+                    </div>
+                    <p>I love you babyy! 💕</p>
+                `;
+            } else {
+                responseDiv.innerHTML = `
+                    <h2>Oh no! 😠</h2>
+                    <div class="cartoon">
+   (ง'̀-'́)ง
+ /\\_/\\
+( >.< )
+ > ^ <
+                    </div>
+                    <p>Just say yes ASAP! 💥</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
